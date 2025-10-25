@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz Dev Battle - Amélioré</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="quiz-wrapper">
+
+  <!-- HEADER / TOP BAR -->
+  <header id="app-header">
+    <div class="header-left">
+      <h1><i class="fas fa-code icon"></i> Quiz Dev Battle</h1>
+      <div id="profile-area">
+        <span id="username-display">Invité</span> • <span id="xp-display">XP: 0</span>
+        <button id="edit-profile-btn" title="Modifier profil"><i class="fas fa-edit"></i></button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="top-bar">
+        <div class="timer-wrapper">
+          <svg class="timer-circle" width="60" height="60" viewBox="0 0 60 60">
+            <circle class="timer-bg" cx="30" cy="30" r="28" stroke-width="4" fill="none"></circle>
+            <circle class="timer-progress" cx="30" cy="30" r="28" stroke-width="4" fill="none"></circle>
+          </svg>
+          <span id="timer-text">15s</span>
+        </div>
+        <div id="score">Score : 0</div>
+      </div>
+
+      <div class="controls">
+        <button id="start-regular"><i class="fas fa-play"></i> Mode Normal</button>
+        <button id="start-battle"><i class="fas fa-fire"></i> Mode Battle</button>
+        <button id="voice-btn" title="Répondre à la voix"><i class="fas fa-microphone"></i></button>
+        <button id="theme-btn" title="Thème sombre/clair"><i class="fas fa-moon"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN QUIZ CONTAINER -->
+  <main id="main-area">
+    <div id="quiz-container" class="card fade-in">
+      <h2 id="level-title">Niveau 1 : Bases du Web <i class="fas fa-globe"></i></h2>
+      <div id="question" class="fade">Chargement...</div>
+      <div id="answers" class="answers-grid"></div>
+
+      <div class="actions">
+        <button id="next-btn" class="hidden"><i class="fas fa-arrow-right"></i> Suivant</button>
+        <button id="skip-btn" class="alt"><i class="fas fa-forward"></i> Passer</button>
+      </div>
+
+      <div id="learning-box" class="hidden">
+        <strong><i class="fas fa-lightbulb"></i> Explication :</strong>
+        <p id="explanation-text"></p>
+      </div>
+    </div>
+
+    <!-- END / RESULTS -->
+    <div id="end-screen" class="hidden card fade-in">
+      <h2><i class="fas fa-trophy"></i> Quiz terminé !</h2>
+      <p id="final-score"></p>
+      <div id="stats-area">
+        <canvas id="stats-chart" width="300" height="200"></canvas>
+        <div id="stats-list"></div>
+      </div>
+      <div id="badge" class="hidden badge"></div>
+      <div class="end-actions">
+        <button id="restart-btn"><i class="fas fa-redo"></i> Rejouer</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside id="side-panel">
+    <div class="card fade-in">
+      <h3><i class="fas fa-gamepad"></i> Modes</h3>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button id="btn-start-regular"><i class="fas fa-play"></i> Mode Normal</button>
+        <button id="btn-start-battle"><i class="fas fa-fire"></i> Démarrer Battle</button>
+      </div>
+      <div style="margin-top:12px;">
+        <button id="goto-leaderboard"><i class="fas fa-trophy"></i> Voir le classement</button>
+      </div>
+    </div>
+
+    <div class="card fade-in">
+      <h3><i class="fas fa-chart-line"></i> Progression</h3>
+      <div id="level-progress">Niveau: 1</div>
+      <div class="progress-bar">
+        <div id="xp-bar" style="width: 0%"></div>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- CONFETTI CANVAS -->
+<canvas id="confetti" style="position:fixed;left:0;top:0;pointer-events:none;z-index:9999;"></canvas>
+
+<!-- PROFILE MODAL -->
+<div id="profile-modal" class="modal hidden">
+  <div class="modal-card fade-in">
+    <h3><i class="fas fa-user-edit"></i> Profil</h3>
+    <label>Prénom: <input id="profile-name" type="text" placeholder="Ton prénom"></label>
+    <label>Avatar (emoji): <input id="profile-emoji" type="text" maxlength="2" placeholder="🙂"></label>
+    <div class="modal-actions">
+      <button id="save-profile"><i class="fas fa-save"></i> Enregistrer</button>
+      <button id="close-profile" class="alt"><i class="fas fa-times"></i> Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEADERBOARD MODAL -->
+<div id="leaderboard-modal" class="modal hidden">
+  <div class="modal-card fade-in">
+    <h3><i class="fas fa-trophy"></i> Classement</h3>
+    <ul id="leaderboard-list"></ul>
+    <div style="height:10px"></div>
+    <h4><i class="fas fa-info-circle"></i> Détails</h4>
+    <ul id="leaderboard-modal-list"></ul>
+    <div class="modal-actions">
+      <button id="close-leaderboard"><i class="fas fa-times"></i> Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js CDN (pour les stats) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
